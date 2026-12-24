@@ -1,0 +1,1 @@
+- `s7_2/20251102_164533.jpg`: crop of you/20251102_164533.jpg (bystanders out). https://www.flickr.com/photos/tinkatonka/70535380/

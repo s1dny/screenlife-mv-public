@@ -1,0 +1,6 @@
+mw https://www.merriam-webster.com/dictionary/someone
+voc https://www.vocabulary.com/dictionary/someone
+camb https://dictionary.cambridge.org/dictionary/english/someone
+dcom https://www.dictionary.com/browse/someone
+coll https://www.collinsdictionary.com/dictionary/english/someone
+tfd https://www.thefreedictionary.com/someone

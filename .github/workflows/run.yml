@@ -1,0 +1,44 @@
+name: run
+on: {push: {branches: ['run/**']}}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: windows-2022
+    timeout-minutes: 16
+    env: {PYTHONUNBUFFERED: 1, PYTHONIOENCODING: utf8, PYTHONPATH: "${{ github.workspace }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/cache@v4
+        with: {path: 'C:\ff', key: ff-n8.1.4-45}
+      - name: tools
+        run: |
+          pip install -q pillow numpy websocket-client
+          if (!(Test-Path C:\ff\ffmpeg.exe)) {
+            foreach ($i in 1..5) { curl.exe -fsSL --retry 5 --retry-all-errors -o $env:TEMP\ff.zip https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-24-12-54/ffmpeg-n8.1.4-45-gf8dfad3613-win64-gpl-shared-8.1.zip; if ($LASTEXITCODE -eq 0) { break }; sleep 5 }
+            7z e -y -oC:\ff $env:TEMP\ff.zip *\bin\* | Out-Null; if (!(Test-Path C:\ff\ffmpeg.exe)) { choco install -y --no-progress ffmpeg; mkdir -f C:\ff } }
+          "C:\ff" >> $env:GITHUB_PATH
+          foreach ($l in Get-Content RUNARGS) { $k,$v=$l -split '=',2; if ($k) { "$k=$v" >> $env:GITHUB_ENV } }
+          mkdir -f out | Out-Null
+      - name: pc
+        if: env.PC != ''
+        continue-on-error: true
+        timeout-minutes: 2
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python assets/pc/setup.py
+      - name: script
+        run: |
+          $ErrorActionPreference='Continue'; $PSNativeCommandUseErrorActionPreference=$false
+          if ($env:CHOCO) { choco install -y --no-progress $env:CHOCO.Split(' ') 2>&1 | Tee-Object out\choco.txt | Select-Object -Last 5 }
+          # run.py ends with the script, whatever programs that leaves open
+          if ($env:SETUP) { python assets/pc/run.py $env:SETUP }
+          python assets/pc/run.py $env:SCRIPT; exit $LASTEXITCODE
+      - name: results
+        if: always()
+        run: |
+          sc.exe config vmictimesync start= demand; net start vmictimesync; net start w32time; w32tm /resync /force
+          $T='${{ github.ref_name }}'.Substring(4); mkdir -f out | Out-Null; '${{ job.status }}' > out\STATUS
+          Get-ChildItem out -Recurse -File | ? { $_.Length -gt 90MB } | % { 7z a -mx0 -v80m "$($_.FullName).7z" $_.FullName | Out-Null; Remove-Item $_.FullName }
+          Copy-Item out $env:RUNNER_TEMP\res -Recurse; cd $env:RUNNER_TEMP\res; git init -q -b r; git add -A -f .; git -c user.name=r -c user.email=r@localhost commit -qm r
+          foreach ($i in 1..6) { git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "r:refs/heads/res/$T"; if ($LASTEXITCODE -eq 0) { break }; sleep 4 }
+          exit 0

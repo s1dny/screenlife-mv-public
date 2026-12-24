@@ -1,0 +1,12 @@
+import sys;sys.path.insert(0,'.')
+from lib import *
+threading.Thread(target=lambda:(time.sleep(200),print('WATCHDOG'),os._exit(3)),daemon=True).start()
+desktop();clock('02:41',25);os.makedirs('out',exist_ok=True)
+def shot(n,w=1):time.sleep(w);grab(f'out/s{n}.png')
+shot('00',4)
+h=chrome('https://www.google.com/',160,40,1500,900,port=9500);shot('01',4)
+click(700,62);key(0x11,0x4c);[ch(c) for c in 'someone'];shot('02',2);key(0x1b);key(0x1b)
+h=chrome('https://en.wikipedia.org/wiki/Doppelgänger',100,20,1600,960,port=9501,tabs=14,extra=['--force-device-scale-factor=1.25']);shot('03',12)
+key(0x11,0x48);shot('04',5)
+h=chrome('https://www.google.com/search?q=someone+like+you',60,60,1500,900);shot('05',5)
+print([z for z in wins() if 'Chrome' in z[1]])

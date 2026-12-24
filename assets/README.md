@@ -1,0 +1,319 @@
+# assets
+
+All pictures are real photographs, only cropped, resized or graded.
+
+## wallpapers and cover
+
+- `wall.jpg`: dusk field from a moving train, reflections in the window, "On the train to Kastrup", Flickr user upload of 1 Jan 2009, checked against the original, not a stock site. https://www.flickr.com/photos/anthony_lui/3168044692/
+- `wall_dawn.jpg`: the same photo regraded towards dawn (longer exposure, warm horizon). https://www.flickr.com/photos/anthony_lui/3168044692/
+- `cover.png`: the song's own cover art. local: f/cover.png
+
+## wav/ (44.1 kHz stereo, cut from local a44.wav and its htdemucs vocal stem; times from data/song.json)
+
+- `wav/v10-v11_vocal_99-106s.wav`: vocal stem, song 99 to 106 s. local
+- `wav/v10-v11_mix_99-106s.wav`: full mix, same seven seconds. local
+- `wav/v10-v11_labels.txt`: Audacity label track for both. local
+- `wav/v10_vocal.wav`, `wav/v11_vocal.wav`, `wav/v10_mix.wav`, `wav/v11_mix.wav`: whole lines, stem and mix. local
+- `wav/v10_01_fucked.wav`: one sung word, vocal stem. local
+- `wav/v10_02_up.wav`: one sung word, vocal stem. local
+- `wav/v10_03_cant.wav`: one sung word, vocal stem. local
+- `wav/v10_04_feel.wav`: one sung word, vocal stem. local
+- `wav/v10_05_myself.wav`: one sung word, vocal stem. local
+- `wav/v11_01_work.wav`: one sung word, vocal stem. local
+- `wav/v11_02_hard.wav`: one sung word, vocal stem. local
+- `wav/v11_03_might.wav`: one sung word, vocal stem. local
+- `wav/v11_04_kill.wav`: one sung word, vocal stem. local
+- `wav/v11_05_myself.wav`: one sung word, vocal stem. local
+- `wav/v11_06_exist.wav`: one sung word, vocal stem. local
+- `wav/v11_07_through.wav`: one sung word, vocal stem. local
+- `wav/v11_08_audio.wav`: one sung word, vocal stem. local
+- `wav/v11_09_but.wav`: one sung word, vocal stem. local
+- `wav/v11_10_all.wav`: one sung word, vocal stem. local
+- `wav/v11_11_my.wav`: one sung word, vocal stem. local
+- `wav/v11_12_problems.wav`: one sung word, vocal stem. local
+- `wav/v11_13_as.wav`: one sung word, vocal stem. local
+- `wav/v11_14_real.wav`: one sung word, vocal stem. local
+- `wav/v11_15_as.wav`: one sung word, vocal stem. local
+- `wav/v11_16_hell.wav`: one sung word, vocal stem. local
+
+## not from this list
+
+- `Montserrat-*.ttf`, `esheep64*.png`, `data/`: owned by the engine.
+
+## pc/files: Desktop, Documents, Downloads, Pictures of sui's PC (made by pc/make_files.py)
+
+Amateur Flickr snapshots 2003-2013:
+- f4_028: My Bed Cubby | My bed is in a cubby, and that&#x27;s pretty sweet… | Flickr https://www.flickr.com/photo.gne?id=320495407
+- f4_036: Kuba sleeping on keyboard | My cat likes my computer :) | Flickr https://www.flickr.com/photo.gne?id=4652972696
+- f4_046: Time travel cat sabotages my work | These days cats are well… | Flickr https://www.flickr.com/photo.gne?id=7609677296
+- f4_057: Leftover pizza box | Blake | Flickr https://www.flickr.com/photo.gne?id=2861786588
+- f4_070: Trouble: Leftover pizza boxes?! | Springboard Cambridge | Flickr https://www.flickr.com/photo.gne?id=5961959220
+- f4_075: Lunch of leftover Porky the Pie from Hot Box... | Kenneth Close | Flickr https://www.flickr.com/photo.gne?id=4387291869
+- f4_079: Empty Fridge | Fridge contents: Gallon of Milk Pack of bolog… | Flickr https://www.flickr.com/photo.gne?id=7996291
+- f4_089: Parking Ticket | Don&#x27;t forget to feed the meter! | Robert F. W. Whitlock |  https://www.flickr.com/photo.gne?id=3039329277
+- f4_113: Rain | It rains in Moscow. A cold rain, with strong wind, so… | Flickr https://www.flickr.com/photo.gne?id=3993849522
+- f4_116: abandoned umbrellas in NYC | the rain and wind were so crazy… | Flickr https://www.flickr.com/photo.gne?id=3104998643
+- f4_124: Recycling Zychal&#x27;s head designer, Taryn Zychal, loves to r… | Flickr https://www.flickr.com/photo.gne?id=3981844693
+- f4_143: Broken Phone 1 | antidale | Flickr https://www.flickr.com/photo.gne?id=3195169582
+- f4_155: cracked screen | this is what alfie is replacing - my dad sa… | Flickr https://www.flickr.com/photo.gne?id=222550611
+- f4_161: empty living room | It was spooky to realize how much our Wa… | Flickr https://www.flickr.com/photo.gne?id=2724366209
+- f4_182: 277 | *Apartment #E* *by Drummy* People moved in and out of … | Flickr https://www.flickr.com/photo.gne?id=10086431855
+- f4_189: database diagram for rollbook system | Brett Taylor | Flickr https://www.flickr.com/photo.gne?id=3143337596
+- f4_199: whiteboard | self-serve redesign notes. | jm3 on Flickr | Flickr https://www.flickr.com/photo.gne?id=4821703421
+- f4_217: HARR_20071214_Decorations_0025_Small | Long exposure to capt… | Flickr https://www.flickr.com/photo.gne?id=2118740835
+- f4_220: IMG_1007858ps | It&#x27;s snowing, the apartment is warm...it def… | Flickr https://www.flickr.com/photo.gne?id=5235366176
+
+## replaced inside s8/ph and s8_3/ph (old CRT desks out)
+
+- `s8/ph/16089296_0f22943620.jpg`: https://www.flickr.com/photos/28538827@N05/3591508767/
+- `s8_3/ph/16089296_0f22943620.jpg`: https://www.flickr.com/photos/28538827@N05/3591508767/
+- `s8/ph/20098350_d87ef97bfd.jpg`: https://www.flickr.com/photos/txrose1967/4475570412/
+- `s8_3/ph/20098350_d87ef97bfd.jpg`: https://www.flickr.com/photos/txrose1967/4475570412/
+- `s8/ph/355226666_42c0356ea2.jpg`: https://www.flickr.com/photos/ohitsnina/4170222505/
+- `s8_3/ph/355226666_42c0356ea2.jpg`: https://www.flickr.com/photos/ohitsnina/4170222505/
+- `s8/ph/2909861387_02f27bb972.jpg`: https://www.flickr.com/photos/92924291@N06/8446942008/
+- `s8_3/ph/2909861387_02f27bb972.jpg`: https://www.flickr.com/photos/92924291@N06/8446942008/
+- `s8/ph/301335115_3e84f2bfa3.jpg`: https://www.flickr.com/photos/22738816@N07/15999705105/
+- `s8_3/ph/301335115_3e84f2bfa3.jpg`: https://www.flickr.com/photos/22738816@N07/15999705105/
+- `s8/ph/like (2).jpg`: https://www.flickr.com/photos/heatherbair/6911029843/
+- `s8_3/ph/like (2).jpg`: https://www.flickr.com/photos/heatherbair/6911029843/
+- `s8/ph/like (4).jpg`: https://www.flickr.com/photos/samjames12/31716293671/
+- `s8_3/ph/like (4).jpg`: https://www.flickr.com/photos/samjames12/31716293671/
+- `s8/ph/like (49).jpg`: https://www.flickr.com/photos/69302634@N02/14400910849/
+- `s8_3/ph/like (49).jpg`: https://www.flickr.com/photos/69302634@N02/14400910849/
+- `s8/ph/like (54).jpg`: https://www.flickr.com/photos/ericbvd/8224688771/
+- `s8_3/ph/like (54).jpg`: https://www.flickr.com/photos/ericbvd/8224688771/
+- `s8/ph/like (25).jpg`: https://www.flickr.com/photos/61240576@N07/5591078590/
+- `s8_3/ph/like (25).jpg`: https://www.flickr.com/photos/61240576@N07/5591078590/
+- `s8_3/ph/like (26).jpg`: https://www.flickr.com/photos/rdowens/10394051764/
+- `s8/ph/like (48).jpg`: https://www.flickr.com/photos/zenitram/9564599807/
+- `s8_3/ph/like (48).jpg`: https://www.flickr.com/photos/zenitram/9564599807/
+- `s8/ph/like (56).jpg`: https://www.flickr.com/photos/77091154@N04/8063987979/
+- `s8_3/ph/like (56).jpg`: https://www.flickr.com/photos/77091154@N04/8063987979/
+- `s8/you.jpg`: same picture as `you/IMG_0432.jpg`
+
+## like/: amateur snapshots. strangers and things from an image search, saved the night of 24 Dec 2026
+
+- `like/download (14).jpg`: back of ginger balding head. https://www.flickr.com/photos/kjtoo/2695837534/
+- `like/scarecrow_purple_bonnet.jpg`: scarecrow in a purple bonnet. https://www.flickr.com/photos/kh1234567890/3846335694/
+- `like/6930954954_9f1c2e07ab_b.jpg`: sack faced scarecrow, allotment. https://www.flickr.com/photos/quisnovus/6930954954/
+- `like/IMG_4471.jpg`: thin knitted scarecrow, corn field. https://www.flickr.com/photos/creepella_gruesome/2366658181/
+- `like/download (3).jpg`: scarecrow slumped over a wheelbarrow. https://www.flickr.com/photos/chesterfieldcottages/3297311470/
+- `like/DSCN2214.jpg`: scarecrow leaning on a porch. https://www.flickr.com/photos/quailrun/1479571803/
+- `like/s-l1600.jpg`: wig shop shelves, plastic heads. https://www.flickr.com/photos/paul69/2460894581/
+- `like/images (7).jpg`: wig heads, dusty shop window. https://www.flickr.com/photos/criminalintent/462548924/
+- `like/a8f5f167f44f4964e6c998dee827110c.jpg`: two mannequin necks in window. https://www.flickr.com/photos/zenmama/8728999029/
+- `like/wigs.jpg`: row of wigs, brick shop. https://www.flickr.com/photos/talsi1/2138477876/
+- `like/download (15).jpg`: two wig busts, green sequins. https://www.flickr.com/photos/lostfunzone/122955371/
+- `like/P1010887.jpg`: mannequin holding out a hand. https://www.flickr.com/photos/ourhero/3661171531/
+- `like/download (4).jpg`: curly mannequin in shop light. https://www.flickr.com/photos/21567726@N04/4539439275/
+- `like/mop-head.jpg`: mop head on kitchen floor. https://www.flickr.com/photos/tonyolm/3440563294/
+- `like/download (22).jpg`: mop standing in grey water. https://www.flickr.com/photos/fenwic89fd/3839217626/
+- `like/0815071432.jpg`: yellow mop bucket on wheels. https://www.flickr.com/photos/thetruthabout/3256851018/
+- `like/download (23).jpg`: old mop leaning on wall. https://www.flickr.com/photos/73564614@N00/6055929745/
+- `like/6791399396_5b1f3b7f3a_z.jpg`: mop resting on paint bucket. https://www.flickr.com/photos/jhinton/6791399396/
+- `like/DSC00418.jpg`: dim utility room, broom, chair. https://www.flickr.com/photos/monkeyspill/4889110471/
+- `like/original.jpg`: headless scarecrow with a stick. https://www.flickr.com/photos/53292075@N04/8052881448/
+- `like/crowd.jpg`: folding chairs, crowd from behind. https://www.flickr.com/photos/northhills/3865670038/
+- `like/download (5).jpg`: smeared people, night pavement. https://www.flickr.com/photos/ellectric/24870506/
+- `like/download (6).jpg`: two blurred figures under streetlight. https://www.flickr.com/photos/ellectric/24870508/
+- `like/IMG_0092.jpg`: orange blurry room of people. https://www.flickr.com/photos/sassylittlepunkin/34253164/
+- `like/images (12).jpg`: someone moving fast at dinner. https://www.flickr.com/photos/21078702@N07/2051019925/
+- `like/d41d8cd98f00b204e9800998ecf8427e.jpg`: blue cap streaking past traffic. https://www.flickr.com/photos/tearaway_tea/7660866242/
+- `like/DSC03307.jpg`: green blur, somebody turning away. https://www.flickr.com/photos/sichi/2043971755/
+- `like/download (8).jpg`: dark shapes in red bar. https://www.flickr.com/photos/akashayi/102914370/
+- `like/3595250711_o.jpg`: dim person outdoors, dusk. https://www.flickr.com/photos/zandars/3595250711/
+- `like/download (9).jpg`: person on tiny bike indoors. https://www.flickr.com/photos/artandrevolution/4416211868/
+- `like/unnamed.jpg`: hooded person, badly blurred. https://www.flickr.com/photos/27506439@N07/2565201981/
+- `like/Picture 031.jpg`: overexposed back, meeting hall. https://www.flickr.com/photos/johnnyflanagan/43888767/
+- `like/images.jpg`: grainy red coat, night. https://www.flickr.com/photos/devilbabe/364956388/
+- `like/download (10).jpg`: bucket hat asleep on metro. https://www.flickr.com/photos/chickenstop/126827358/
+- `like/download (11).jpg`: blurred orange hair on train. https://www.flickr.com/photos/mcspunkster/394504301/
+- `like/DSC01190.jpg`: curly red hair, street corner. https://www.flickr.com/photos/raptortheangel/18034683/
+- `like/IMG_1552.jpg`: two backs, dark street. https://www.flickr.com/photos/33393562@N00/75374656/
+- `like/3386830781_2c0b1f5e9d_b.jpg`: woman marching up a road. https://www.flickr.com/photos/icanchangethisright/3386830781/
+- `like/images (3).jpg`: someone far down a street. https://www.flickr.com/photos/curlieqgrl/2064425041/
+- `like/download (12).jpg`: silhouette in an underpass. https://www.flickr.com/photos/minami/2850237928/
+- `like/DSCF1027.jpg`: two people, car park. https://www.flickr.com/photos/49063597@N00/5314738319/
+- `like/golf.jpg`: green polo from behind. https://www.flickr.com/photos/cmiked/1122179988/
+- `like/e4da3b7fbbce2345d7772b0674a318d5.jpg`: furry red monster backpack. https://www.flickr.com/photos/dutchcowgirls/3906701920/
+- `like/100_0418.jpg`: top of head, bookshelf. https://www.flickr.com/photos/maisonpants/275773013/
+- `like/download (13).jpg`: dark hair, dark woods, flash. https://www.flickr.com/photos/nemone/514192451/
+- `like/images (21).jpg`: one grey ear, blur. https://www.flickr.com/photos/davidnewengland/5870763580/
+- `like/DSCN0733.jpg`: straw hat blocking everything. https://www.flickr.com/photos/68786842@N00/2859044126/
+- `like/download (16).jpg`: windy hair facing the sea. https://www.flickr.com/photos/stephenjohnbryde/2864407962/
+- `like/IMG_2288.jpg`: long ginger hair, 40th party. https://www.flickr.com/photos/lemonsqueezie/5399718468/
+- `like/back-of-head.jpg`: freshly shaved head. https://www.flickr.com/photos/tisue/1570844821/
+- `like/helmet.jpg`: motorbike helmet on shelf. https://www.flickr.com/photos/sortitout/3323304916/
+- `like/download (17).jpg`: disappointed gorilla behind glass. https://www.flickr.com/photos/whitworthfamily/3330192590/
+- `like/maxresdefault.jpg`: dark figure, snowy orange night. https://www.flickr.com/photos/30584674@N06/4243026176/
+- `like/download (18).jpg`: big wavy hair, dark bar. https://www.flickr.com/photos/bunnyhero/142850413/
+- `like/IMG_3310.jpg`: short pigtails, flash shadow. https://www.flickr.com/photos/19381438@N00/55948412/
+- `like/download (19).jpg`: sunny crowd, orange hair. https://www.flickr.com/photos/chriskurkowski/277613897/
+- `like/DSC02041.jpg`: bun behind the bus driver. https://www.flickr.com/photos/blu_monkey/157917348/
+- `like/kitchen2.jpg`: purple hair hiding, kitchen. https://www.flickr.com/photos/25671933@N00/168721239/
+- `like/download (20).jpg`: people behind a yellow car. https://www.flickr.com/photos/20583860@N02/2010970995/
+- `like/142849329_7d2c0a11b4_o.jpg`: messy bun in a pub. https://www.flickr.com/photos/bunnyhero/142849329/
+- `like/images (33).jpg`: straw hat at a festival. https://www.flickr.com/photos/reefflop/172241660/
+- `like/DSCN4419.jpg`: two heads watching a dj. https://www.flickr.com/photos/eevadoherty/122353749/
+- `like/download (21).jpg`: very tangled blonde hair. https://www.flickr.com/photos/radicallibrarygirl/161877623/
+- `like/haircut 003.jpg`: streaky haircut, yellow office. https://www.flickr.com/photos/andrewbain/1542395608/
+- `like/IMG_1908.jpg`: couple taking photo, back view. https://www.flickr.com/photos/juneleaf/504077230/
+- `like/download (24).jpg`: somebody's ear and collar. https://www.flickr.com/photos/24745479@N03/2339353628/
+- `like/dreads.jpg`: blond dreadlocks, messy kitchen. https://www.flickr.com/photos/17489132@N03/1839997204/
+- `like/DSC00987.jpg`: man looking over a city. https://www.flickr.com/photos/bubblepanda/443491144/
+- `like/download (25).jpg`: grey shirt and brown hair. https://www.flickr.com/photos/meeganthompson/416565249/
+- `like/images (14).jpg`: a third of a head. https://www.flickr.com/photos/magic_bee/3777142076/
+- `like/100_1127.jpg`: flash burning a parting. https://www.flickr.com/photos/39136098@N04/3596331595/
+- `like/tumblr_lzq3v1Kq2X1qf4h.jpg`: bright red curls, plaid collar. https://www.flickr.com/photos/cybergypsy/7213310686/
+- `like/download (26).jpg`: three backs at a bar. https://www.flickr.com/photos/strepto42/5096596388/
+- `like/IMG_5120.jpg`: red shirt filling the frame. https://www.flickr.com/photos/bothgunsblazing/5391730461/
+- `like/gig.jpg`: heads at a tiny gig. https://www.flickr.com/photos/shimmeegrrl/50752939/
+- `like/roll4_18.jpg`: birthday balloons, backs, red cup. https://www.flickr.com/photos/jemma/6680481/
+- `like/P3120045.jpg`: baseball cap too close. https://www.flickr.com/photos/zachsophomoreyear/1088703127/
+- `like/download (27).jpg`: pink and lime bob. https://www.flickr.com/photos/holland-hume/12305639/
+- `like/DSC04410.jpg`: woolly hat in a minibus. https://www.flickr.com/photos/chemical_carlos/354468790/
+- `like/download (28).jpg`: black hair with red ribbon. https://www.flickr.com/photos/brendan_gibson/541667732/
+- `like/IMG_0275.jpg`: long hair turned away, streamers. https://www.flickr.com/photos/45378976@N00/2174322080/
+- `like/images (18).jpg`: dyed red hair, flash. https://www.flickr.com/photos/stormsong/2895075914/
+- `like/show_day_2.jpg`: two old men watching sheep. https://www.flickr.com/photos/dmacphoto/3072599842/
+- `like/download (29).jpg`: damp blonde hair, beige wall. https://www.flickr.com/photos/lauraclowery/3322129589/
+- `like/DSCF3390.jpg`: brown hair facing a hedge. https://www.flickr.com/photos/gabgallant/4655115270/
+- `like/download (30).jpg`: giant angry milkshake costume. https://www.flickr.com/photos/omit/6783393/
+- `like/c4ca4238a0b923820dcc509a6f75849b.jpg`: two smudges in a bedroom. https://www.flickr.com/photos/heather0289/597875052/
+- `like/parade.jpg`: parade crowd, black hood. https://www.flickr.com/photos/pilarkitty/96931568/
+- `like/download (31).jpg`: blurry red gig crowd. https://www.flickr.com/photos/davetehwave/238628101/
+- `like/1274235429_0be1c77a2d_z.jpg`: blurred driver behind windscreen. https://www.flickr.com/photos/12188647@N02/1274235429/
+- `like/DSC05512.jpg`: packed station from above. https://www.flickr.com/photos/jefftheruler/2228379056/
+- `like/download (32).jpg`: coat figure under orange lamp. https://www.flickr.com/photos/janise/2797965507/
+- `like/MOV00012.jpg`: someone leaving the frame, night. https://www.flickr.com/photos/theyoungryang/2338353270/
+- `like/IMG_0148.jpg`: group walking home, smeared. https://www.flickr.com/photos/adcreech/5242157/
+- `like/download (33).jpg`: legs and crutches rushing past. https://www.flickr.com/photos/milov/144159883/
+- `like/images (40).jpg`: commuters smeared in a tunnel. https://www.flickr.com/photos/milov/143896113/
+- `like/DSC00071.jpg`: one sandal in the dark. https://www.flickr.com/photos/32739692@N00/512993691/
+- `like/download (34).jpg`: two heads on a bus. https://www.flickr.com/photos/benmillett/2461728319/
+- `like/IMG_0390.jpg`: fur hood writing in notebook. https://www.flickr.com/photos/nokidsordogs/299158557/
+- `like/bus.jpg`: blue ribbons, back of bus. https://www.flickr.com/photos/arthurohm/3396332776/
+- `like/N91_0231.jpg`: beanie at scratched bus shelter. https://www.flickr.com/photos/nicohogg/124886427/
+- `like/download (35).jpg`: two shapes, foggy bus stop. https://www.flickr.com/photos/huw/94150407/
+- `like/soju.jpg`: soju bottle mascot outside kfc. https://www.flickr.com/photos/superlocal/102401104/
+- `like/images (9).jpg`: red smudge that was somebody. https://www.flickr.com/photos/23813408@N00/895925448/
+- `like/IMG_0511.jpg`: head tipped back, drinking shot. https://www.flickr.com/photos/jojojpeg/183844200/
+- `like/download (36).jpg`: yellow raincoats by a door. https://www.flickr.com/photos/sparkleglowplug/80268590/
+- `like/coat hook.jpg`: one jacket, three hooks. https://www.flickr.com/photos/adwentures/161626384/
+- `like/download (37).jpg`: coat tree shaped like someone. https://www.flickr.com/photos/imesssica/3449151004/
+- `like/IMG_2067.jpg`: raincoat with hand-shaped top. https://www.flickr.com/photos/grggrssmr/4598073927/
+- `like/DSCN1504.jpg`: coat stand, boots, dark window. https://www.flickr.com/photos/thewhocaresgirl/4292345304/
+- `like/download (38).jpg`: headless hoodies in a stockroom. https://www.flickr.com/photos/plemeljr/105077699/
+- `like/P5210088.jpg`: two mesh heads at window. https://www.flickr.com/photos/zen/20181702/
+- `like/download (39).jpg`: mannequin with windswept wig. https://www.flickr.com/photos/monkeyface/59980602/
+- `like/IMG_0889.jpg`: fairy lights wearing a man. https://www.flickr.com/photos/japtruckers/170540490/
+- `like/download (40).jpg`: two pairs of shop trousers. https://www.flickr.com/photos/idletype/1400387938/
+
+## you/: amateur snapshots. one person, Oct 2025 to June 2026; EXIF dates invented for the story, last ones empty
+
+- `you/IMG_0412.jpg`: dark hair, hand up, blue sky. https://www.flickr.com/photos/dafyddllyr/42331493/
+- `you/IMG_0431.jpg`: brown hair from behind, flash. https://www.flickr.com/photos/rutless/151676626/
+- `you/IMG_0432.jpg`: blurred hand over the face. https://www.flickr.com/photos/49411071@N00/3975632258/
+- `you/IMG_0477.jpg`: white soles, coffee, stone steps. https://www.flickr.com/photos/iridesce/46394513/
+- `you/20251102_164533.jpg`: hand blocking lens in cafe. https://www.flickr.com/photos/tinkatonka/70535380/
+- `you/20251102_192210.jpg`: jeans and keys, car floor. https://www.flickr.com/photos/misch/48815408/
+- `you/DSC00218.jpg`: papers and flask, lamp light. https://www.flickr.com/photos/30268343@N00/2049954791/
+- `you/DSC00231.jpg`: grey hoodie, head on counter. https://www.flickr.com/photos/viciousbits/76951602/
+- `you/DSC00240.jpg`: hair sticking out of quilt. https://www.flickr.com/photos/ninjanna/5348439238/
+- `you/IMG_0560.jpg`: smeared hand, party ceiling. https://www.flickr.com/photos/poopoobuttcat/247277448/
+- `you/IMG_0561.jpg`: head turning away, all blur. https://www.flickr.com/photos/poopoobuttcat/247277792/
+- `you/IMG_0602.jpg`: jeans, striped socks, blue sofa. https://www.flickr.com/photos/wibblypig/78107178/
+- `you/IMG-20260108-WA0003.jpg`: the couple mug, office desk. https://www.flickr.com/photos/petahopkins/511989912/
+- `you/IMG-20260108-WA0004.jpg`: half eaten lunch box, desk. https://www.flickr.com/photos/lara604/5187497839/
+- `you/20260124_151702.jpg`: hand on knee, blue nails. https://www.flickr.com/photos/swagg/3244820123/
+- `you/20260124_151719.jpg`: palm against lens, car seat. https://www.flickr.com/photos/10447028@N07/2885548177/
+- `you/image (3).jpg`: feet up on bus seat. https://www.flickr.com/photos/cailani/16140899/
+- `you/DSC00366.jpg`: hair and collar, ferry wind. https://www.flickr.com/photos/vedder/4087873783/
+- `you/IMG_0713.jpg`: feet poking out of quilt. https://www.flickr.com/photos/59006875@N00/5396905940/
+- `you/IMG_0740.jpg`: brown hair pinned up, hallway. https://www.flickr.com/photos/thestarmama/73062697/
+- `you/IMG_0755.jpg`: towel, dirty cups, photo wall. https://www.flickr.com/photos/shinymcshine/35342231/
+- `you/20260411_134405.jpg`: two pairs of shoes, sky. https://www.flickr.com/photos/dracos_zebra/435828451/
+- `you/20260419_121151.jpg`: long hair along the railings. https://www.flickr.com/photos/lalogow/4287394062/
+- `you/IMG_0801.jpg`: clothes rail, desk chair, boxes. https://www.flickr.com/photos/jenc1980/1828940621/
+- `you/20260516_174428.jpg`: two shoes on an escalator. https://www.flickr.com/photos/zacksj/5116923670/
+- `you/IMG_0833.jpg`: boxes in the front room. https://www.flickr.com/photos/inigo-smith/3130022137/
+- `you/IMG_0836.jpg`: black shoes by the door. https://www.flickr.com/photos/hesketh/6652888703/
+- `you/IMG_0838.jpg`: one dress left in closet. https://www.flickr.com/photos/fumikoladdchino/2890799506/
+- `you/IMG_0839.jpg`: empty coat hangers. https://www.flickr.com/photos/hrkittredge/2786193858/
+- `you/IMG_0841.jpg`: empty side of the bed. https://www.flickr.com/photos/richardzinho/4717622413/
+- `you/20251108_181922.jpg`: from behind, hardware shop aisle. https://www.flickr.com/photos/8987247@N08/1237650132/
+- `you/IMG-20251122-WA0001.jpg`: both hands over face, restaurant. https://www.flickr.com/photos/katanan/113892104/
+- `you/DSC00301.jpg`: walking off, black coat, park. https://www.flickr.com/photos/47313217@N00/2277493011/
+- `you/DSC00391.jpg`: walking along an empty beach. https://www.flickr.com/photos/anachronism_uk/84775784/
+- `you/20260425_131840.jpg`: sunglasses on back of head. https://www.flickr.com/photos/kristyk/3956401711/
+- `you/image (7).jpg`: red shoes on the step. https://www.flickr.com/photos/pseudobunny/2681191814/
+
+## party/: amateur snapshots. Halloween flash photos, faces covered
+
+- `party/IMG_0021.jpg`: frankenstein on the sofa. https://www.flickr.com/photos/obie/57778953/
+- `party/IMG_0034.jpg`: werewolf in superman shirt. https://www.flickr.com/photos/doubleyes/57510795/
+- `party/DSCN1180.jpg`: chicken drinking a beer. https://www.flickr.com/photos/laurelfan/61629922/
+- `party/DSCN1196.jpg`: chicken passed out with balloons. https://www.flickr.com/photos/laurelfan/61631430/
+- `party/IMG_0040.jpg`: skeleton with an ashtray. https://www.flickr.com/photos/mitchdj/112681793/
+- `party/DSC02266.jpg`: metal zombie, energy drink. https://www.flickr.com/photos/venvierra/752651729/
+- `party/DSC02271.jpg`: faceless hood smoking a cigar. https://www.flickr.com/photos/orinrobertjohn/1660295854/
+- `party/DSC02290.jpg`: blurred ghoul on dance floor. https://www.flickr.com/photos/tinajean/303557029/
+- `party/IMG_0012.jpg`: ninja by the coat hooks. https://www.flickr.com/photos/wobbly85/503325231/
+- `party/IMG_1420.jpg`: melted mortician, living room. https://www.flickr.com/photos/starry-escape-artist/2226207556/
+- `party/IMG_1433.jpg`: wrestling mask in profile. https://www.flickr.com/photos/christopherlin/1849395763/
+- `party/DSCN1201.jpg`: hockey mask with chains. https://www.flickr.com/photos/athletemovie/1807629186/
+- `party/DSC02301.jpg`: gas mask, kissed on nose. https://www.flickr.com/photos/exothermic/1786224899/
+- `party/IMG_1441.jpg`: balaclava and glasses, kitchen. https://www.flickr.com/photos/akula06/3214413130/
+- `party/IMG_2207.jpg`: printed paper face, thumbs up. https://www.flickr.com/photos/whoismudi/4065442222/
+- `party/IMG_2215.jpg`: rubber nun on the street. https://www.flickr.com/photos/left-uninspired/5162525325/
+- `party/IMG_2219.jpg`: masked people sat with balloons. https://www.flickr.com/photos/julianb2x/5147127722/
+- `party/scan0007.jpg`: lumpy rubber mask, green chair. https://www.flickr.com/photos/hurthem/5136998034/
+- `party/IMG_2230.jpg`: panther head, red room. https://www.flickr.com/photos/broox/5116689658/
+- `party/IMG_1450.jpg`: gorilla in a white kitchen. https://www.flickr.com/photos/muychingon/1796958599/
+- `party/IMG_1452.jpg`: gorilla mask at front door. https://www.flickr.com/photos/redxdress/1850109705/
+- `party/DSC02310.jpg`: gorilla, flash too close. https://www.flickr.com/photos/monkeydoodle/2995873612/
+- `party/IMG_2241.jpg`: bedsheet ghost lying down. https://www.flickr.com/photos/krugerlive/4072247788/
+- `party/IMG_2238.jpg`: two blurry sheet ghosts. https://www.flickr.com/photos/missjaqui/6327708818/
+
+## misc/: amateur snapshots. odds and ends
+
+- `misc/20251219_115840.jpg`: aldi receipt, one total circled. https://www.flickr.com/photos/mindyhere/2706737271/
+- `misc/IMG_0590.jpg`: receipt held over the trolley. https://www.flickr.com/photos/24816836@N02/3811459467/
+- `misc/IMG_0591.jpg`: receipt, black cat behind. https://www.flickr.com/photos/13772049@N05/2220336713/
+- `misc/scan_receipt.jpg`: close receipt, yeast and ham. https://www.flickr.com/photos/sallea/4907048995/
+- `misc/IMG_0644.jpg`: fridge covered in magnets, kettle. https://www.flickr.com/photos/drjoolz/327541202/
+- `misc/IMG_0645.jpg`: grey fridge, graph and hippos. https://www.flickr.com/photos/sooyin/3111661925/
+- `misc/20260307_103011.jpg`: fridge dumped on the pavement. https://www.flickr.com/photos/alanstanton/2489627128/
+- `misc/DSC00712.jpg`: parked cars from window, night. https://www.flickr.com/photos/eoshinsky/418553220/
+- `misc/20261203_020915.jpg`: junction through curtain, grainy. https://www.flickr.com/photos/agocs/1272521008/
+- `misc/IMG_1044.jpg`: orange street from high up. https://www.flickr.com/photos/laurel84/98997221/
+- `misc/DSC00730.jpg`: empty crossing with one car. https://www.flickr.com/photos/47321596@N00/7050100/
+- `misc/20261218_031107.jpg`: green night view, bus shelter. https://www.flickr.com/photos/flow/141113388/
+- `misc/20261126_183212.jpg`: yellow bus rail, wet window. https://www.flickr.com/photos/imsickofmaps/367786379/
+- `misc/20261126_183902.jpg`: empty night bus, steamed windows. https://www.flickr.com/photos/hugovk/56699000/
+- `misc/IMG_1021.jpg`: rain on bus window, tail lights. https://www.flickr.com/photos/waferboard/2091328534/
+- `misc/IMG_1022.jpg`: scratched wet bus window. https://www.flickr.com/photos/waferboard/2090546349/
+- `misc/IMG_1070.jpg`: 00:00 london waterloo cancelled. https://www.flickr.com/photos/themattharris/2557631877/
+- `misc/IMG_1066.jpg`: station wall board, half cancelled. https://www.flickr.com/photos/robdickson/22221906023/
+- `misc/DSC00655.jpg`: departures, every train cancelled. https://www.flickr.com/photos/130404782@N06/27030454724/
+- `misc/moon1.jpg`: moon as a white blob. https://www.flickr.com/photos/l_carol/404774094/
+- `misc/moon2.jpg`: moon, just a dot. https://www.flickr.com/photos/midgetontheedge/4152839565/
+- `misc/moon3 zoom.jpg`: moon, green phone noise. https://www.flickr.com/photos/melanieannemarie/2276313224/
+- `misc/moon4.jpg`: moon, hand shook badly. https://www.flickr.com/photos/gettheshot/1020268395/
+- `misc/moon5.jpg`: moon smeared into a ghost. https://www.flickr.com/photos/robotson/399311886/
+- `misc/IMG_1078.jpg`: orange snowy road, thin moon. https://www.flickr.com/photos/alancowper/5229266952/
+- `misc/DSC00391a.jpg`: sheep streaking past car. https://www.flickr.com/photos/neilw/372438193/
+- `misc/DSC00392.jpg`: sheep behind blurred fencepost. https://www.flickr.com/photos/neonkatalogos/4621222173/
+- `misc/DSC00396.jpg`: distant sheep, dirty car window. https://www.flickr.com/photos/joahua/3004808869/
+- `misc/DSC00401.jpg`: flock on road over dashboard. https://www.flickr.com/photos/muzzanese/227612183/
+- `misc/DSC00402.jpg`: sheep by road, windscreen. https://www.flickr.com/photos/muzzanese/227612819/
+- `misc/DSC00403.jpg`: sheep through wet windscreen. https://www.flickr.com/photos/8081659@N03/942430686/
+- `misc/20260406_091530.jpg`: three sheep blocking the drive. https://www.flickr.com/photos/susan-hewett/173231287/
+- `misc/20260406_092011.jpg`: sheep and lamb trotting past. https://www.flickr.com/photos/the_culprit/131622555/
+- `misc/MVI_1047.mp4`: driving through snowy trees, night. https://archive.org/details/Flickr-12510851795
+- `misc/MOV00031.mp4`: city night drive, digicam video. https://archive.org/details/from-SF
+- `misc/VID_20261210_014502.mp4`: snow falling outside flat window. https://archive.org/details/Flickr-3097566670
+- `misc/PICT0017.mp4`: fox by parked cars, infrared. https://archive.org/details/Flickr-7144600183
+- `misc/MVI_1051.mp4`: snow in a shaking streetlamp. https://archive.org/details/Flickr-2572385417
+- `misc/snow_parking_lot_30s.mp4`: car park blizzard at 2am. https://commons.wikimedia.org/wiki/File:2026-02-23_02_05_00_10_minutes_of_near_blizzard_conditions_before_dawn_in_a_parking_lot_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.webm

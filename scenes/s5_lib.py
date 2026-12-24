@@ -1,0 +1,97 @@
+"""s5 (83.00-97.94): shared preparation"""
+import sys;sys.path.insert(0,'.');sys.path.insert(0,'scenes')
+from lib import *
+from lib import _m,_k
+from lib import out as outq
+EXT={0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28,0x2e};UP,DOWN,LEFT,RIGHT,HOME,END,ENTER,TAB,ESC,CTRL,SHIFT=0x26,0x28,0x25,0x27,0x24,0x23,13,9,27,17,16
+def sk(*v):
+    for x in v:_k(x,u.MapVirtualKeyW(x,0),1 if x in EXT else 0)
+    for x in v[::-1]:_k(x,u.MapVirtualKeyW(x,0),2|(1 if x in EXT else 0))
+def say(t,d=.02):
+    for c in t:ch(c);time.sleep(d)
+def dump(tag):
+    print('--',tag,[z for z in wins() if z[2]])
+def cdp(port):
+    import urllib.request,websocket
+    tb=[x for x in json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json')) if x['type']=='page'][0];ws=websocket.create_connection(tb['webSocketDebuggerUrl'],timeout=60);n=[0]
+    def f(m,**p):
+        n[0]+=1;ws.send(json.dumps(dict(id=n[0],method=m,params=p)))
+        while 1:
+            r=json.loads(ws.recv())
+            if r.get('id')==n[0]:return r.get('result')
+    f.js=lambda e:f('Runtime.evaluate',expression=e,awaitPromise=True,returnByValue=True)['result'].get('value');return f
+DOC=r'C:\Users\sui\Documents';PIC=r'C:\Users\sui\Pictures';DL=r'C:\Users\sui\Downloads'
+def downloads(x,y,w,h):
+    """Explorer on a downloads folder nobody has ever cleaned"""
+    os.makedirs(DL,exist_ok=True)
+    for n,k,d in(('npp.8.6.2.Installer.x64.exe',4700,300),('winrar-x64-701.exe',3900,280),('ChromeSetup (3).exe',10600,210),('VID_20260214_1.mp4',41800,190),('lease (unsigned).pdf',210,175),('IMG_0611.jpg',2300,170),('5496434649.jpg',97,1),('payslip_1130.pdf',88,20),('payslip_1130 (1).pdf',88,20),('WinMerge-2.16.44-x64-Setup.exe',9900,3),('noodles.gif',1800,12),('statement_nov.csv',14,22),('halloween 2019.zip',28700,0),('Unconfirmed 480213.crdownload',2200,0)):
+        p=DL+'\\'+n;open(p,'wb').write(os.urandom(1024)*k);m=1798130000-d*86400-random.Random(n).randrange(80000);os.utime(p,(m,m))
+    o=explorer(DL,x,y,w,h,view=4);alpha(o,1);return o
+def notes(x,y,w,h,text='- sleep\n- reply to mom\n- bins (wed)\n- charger\n- stop\n',name='to do.txt'):
+    p=DOC+'\\'+name;open(p,'w').write(text);return app(['notepad.exe',p],'Notepad',x,y,w,h)
+class Flock(Sheep):
+    """the shared flock; sheep in the air pass behind the windows in s.win=[(open time,hwnd)], so they never cross a lyric"""
+    win=()
+    def draw(s,t):
+        s.cut=[]
+        for a,h in s.win:
+            if h and t>=a:r=W.RECT();u.GetWindowRect(h,C.byref(r));s.cut.append((r.left+7,r.top,r.right-7,r.bottom-7))
+        super().draw(t)
+    def _blit(s,x,y,fr,fl,op=1):
+        if y>=s.G-s.sz-1:return super()._blit(x,y,fr,fl,op)
+        X,Y=round(x),round(y);x0,y0,x1,y1=max(0,X),max(0,Y),min(1920,X+s.sz),min(s.G,Y+s.sz)
+        if x1<=x0 or y1<=y0:return
+        p,m=s.sp[fr][1 if fl else 0];m=m[y0-Y:y1-Y,x0-X:x1-X].copy()
+        for a,b,c,d in s.cut:m[max(0,b-y0):max(0,d-y0),max(0,a-x0):max(0,c-x0)]=False
+        np.copyto(s.l.px[y0:y1,x0:x1],p[y0-Y:y1-Y,x0-X:x1-X],where=m);b=s.bb;s.bb=(min(b[0],x0),min(b[1],y0),max(b[2],x1),max(b[3],y1))
+def flockw(win,burn=None):f=Flock(mode=None if burn is None else lambda t,i:'burn' if t>=burn+(i*7%16)*.05 else None);f.win=win;return f
+def words(s,V,a,b,first=False,settle=.012):
+    """type words a..b of a line, each across its sung span"""
+    for i in range(a,b):
+        w=V[i];x=('' if i==a else ' ')+w['w'];nx=V[i+1]['t0'] if i+1<len(V) else w['t1']+.1;d=max(.004,min((w['t1']-w['t0'])*.75,(nx-w['t0'])*.9)/len(x))
+        for j,c in enumerate(x):s.at(w['t0']-.02+j*d,lambda c=c:ch(c),settle)
+# --- paint
+def paint(x,y,w,h,text=None):
+    k=r'Software\Microsoft\Windows\CurrentVersion\Applets\Paint\Text';reg(k,'TypeFaceName','Arial',1);reg(k,'PointSize',48);reg(k,'Bold',1)
+    im=Image.new('RGB',(960,800),'white');c=Image.open('assets/s5/corgi.jpg').convert('RGB');im.paste(c.resize((960,720),3),(0,100));p=PIC+'\\Untitled.png';im.save(p)
+    return app(['mspaint.exe',p],'- Paint',x,y,w,h)
+# --- WinMerge
+def winmerge(x,y,w,h,done=False):
+    R=r'Software\Thingamahoochie\WinMerge'
+    for n,v in dict(Specified=1,Height=0xffffffd8,Weight=400,PitchAndFamily=49,CharSet=0,PointSize=30,Quality=5).items():reg(R+r'\Font',n,v)
+    reg(R+r'\Font','FaceName','Consolas',1)
+    for n,v in dict(AutomaticRescan=1,ViewLineNumbers=0,WordWrap=0).items():reg(R+r'\Settings',n,v)
+    d=DOC+'\\diary';os.makedirs(d,exist_ok=True)
+    W1='mon  noodles, bed 5.10\ntue  noodles, bed 4.40\nwed  bins\nthu  noodles\nfri  walked to station\nsat  noodles, bed 5.30\nsun  -\n'
+    open(d+'\\week 51.txt','w').write(W1);open(d+'\\week 52.txt','w').write(W1+("\nisn't that sweet\nsame shit we did last week" if done else ''))
+    exe=next(p for p in(r'C:\Program Files\WinMerge\WinMergeU.exe',os.path.expandvars(r'%LOCALAPPDATA%\Programs\WinMerge\WinMergeU.exe')) if os.path.exists(p))
+    m=app([exe,'/u','/wl',d+'\\week 51.txt',d+'\\week 52.txt'],'WinMergeWindow',x,y,w,h);time.sleep(3);place(m,x,y,w,h);return m
+# --- LibreOffice
+LO=r'C:\Program Files\LibreOffice\program\soffice.exe'
+def lo_profile():
+    p=r'C:\Users\sui\lo\user';os.makedirs(p,exist_ok=True)
+    I=lambda path,n,v:f'<item oor:path="/org.openoffice.{path}"><prop oor:name="{n}" oor:op="fuse"><value>{v}</value></prop></item>'
+    x=[I('Office.Common/Misc','ShowTipOfTheDay','false'),I('Office.Common/Misc','FirstRun','false'),I('Setup/Office','ooSetupInstCompleted','true'),I('Setup/Product','LastTimeGetInvolvedShown','1798000000'),I('Setup/Product','LastTimeDonateShown','1798000000'),I('Setup/Product','ooSetupLastVersion','99.9'),I('Setup/Product','WhatsNew','false'),I('Setup/Product','WhatsNewDialog','false')]
+    x+=[I('Office.Common/AutoCorrect',n,'false') for n in('CapitalAtStartSentence','TwoCapitalsAtStart','UseReplacementTable','CorrectAccidentalCapsLock')]
+    open(p+r'\registrymodifications.xcu','w',encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'+''.join(x)+'</oor:items>')
+def budget(x,y,w,h):
+    subprocess.run([sys.executable,'-m','pip','install','-q','openpyxl']);import openpyxl;from openpyxl.styles import Font
+    lo_profile();b=openpyxl.Workbook();s=b.active;s.title='dec';s.sheet_view.zoomScale=220
+    D=lambda n:datetime.date(2026,12,n)
+    for r in(['date','what','$','notes'],[D(1),'rent',980],[D(3),'internet',69],[D(9),'atm',200],[D(12),'dinner, table for 2',64.5],[D(12),'uber home',18.2],[D(19),'noodles x12',21.6],[D(23),'charger',35,'cat chewed it'],[None],['total',None,'=SUM(C2:C8)']):s.append(r)
+    for r in range(2,9):s.cell(r,1).number_format='d mmm';s.cell(r,3).number_format='0.00'
+    s['C10'].number_format='0.00'
+    for c in s[1]:c.font=Font(bold=True)
+    for c,v in dict(A=9,B=20,C=10,D=34).items():s.column_dimensions[c].width=v
+    for n in('nov','oct','sep'):b.create_sheet(n)
+    s.sheet_view.selection[0].activeCell=s.sheet_view.selection[0].sqref='D4';p=DOC+'\\rent (split 1 way).xlsx';b.save(p)
+    a=app([LO,'-env:UserInstallation=file:///C:/Users/sui/lo','--norestore','--nologo','--nofirststartwizard',p],'rent (split',x,y,w,h);time.sleep(4);place(a,x,y,w,h);return a
+# --- alarm site
+def vclock(x,y,w,h,port=9471):
+    a=chrome('https://vclock.com/',x,y,w,h,port=port,extra=['--force-device-scale-factor=1.9']);time.sleep(4);c=cdp(port)
+    print(c.js("document.querySelector('#btn-set-alarm').click();document.title"));time.sleep(1.2)
+    print(c.js("(()=>{const g=(i,n)=>{const e=document.querySelector(i);e.selectedIndex=n;e.dispatchEvent(new Event('change',{bubbles:true}))};g('#edt-hour',4);g('#edt-minute',30);const t=document.querySelector('#edt-title');t.scrollIntoView({block:'center'});t.focus();t.select();const r=t.getBoundingClientRect();return JSON.stringify([r.x,r.y,r.width,r.height,innerWidth,innerHeight])})()"));time.sleep(.5);return a,c
+def viewer(x,y,w,h):
+    P=PIC+'\\halloween 2019';shutil.copytree('assets/s5/party',P,dirs_exist_ok=True);F=sorted(os.listdir(P))
+    for i,f in enumerate(F):m=1572555000+i*900;os.utime(P+'\\'+f,(m,m))
+    subprocess.Popen(f'rundll32 "C:\\Program Files\\Windows Photo Viewer\\PhotoViewer.dll", ImageView_Fullscreen {P}\\{F[0]}');a=win('Windows Photo Viewer',30);time.sleep(2);place(a,x,y,w,h);return a

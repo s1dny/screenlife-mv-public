@@ -1,0 +1,7 @@
+router reset: hold 10 sec not 3
+
+heater man said thursday
+
+moms wifi: linksys_2G / the same as always
+
+44 bus stops running 12:51
