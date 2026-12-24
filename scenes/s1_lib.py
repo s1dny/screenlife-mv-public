@@ -2,10 +2,17 @@
 import sys,os;sys.path[:0]=['.','scenes']
 from lib import *
 from lib import _k,_m
-import glob,atexit
+import glob,atexit,threading
 def bye():
     print('BYE',flush=True)
     for n in('chrome','Element','vlc','notepad','rundll32','dllhost','robocopy','cmd'):subprocess.Popen(['taskkill','/f','/im',n+'.exe'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).wait(8) if n!='cmd' else 0
+def dog(sec):
+    def f():
+        import faulthandler;time.sleep(sec);print('WATCHDOG',flush=True);faulthandler.dump_traceback(all_threads=True,file=sys.stdout);sys.stdout.flush()
+        try:bye()
+        except Exception:pass
+        os._exit(3)
+    threading.Thread(target=f,daemon=True).start()
 atexit.register(bye)                                                           # a program left running would keep the job open for ever
 def ps(c):
     r=subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-c',c],capture_output=True,text=True);return(r.stdout+r.stderr).strip()
@@ -169,3 +176,18 @@ def backup(x,y,w,h,font=18):
         d+=datetime.timedelta(seconds=r.choice((3,4,9,40,900,90000,260000)));open(f"{a}\\Camera\\{d:%Y%m%d_%H%M%S}.jpg",'wb').write(open(F[i%len(F)],'rb').read()+bytes(r.randrange(200000)))
     b=r'C:\Users\sui\Desktop\backup.bat';open(b,'w',newline='').write('@echo off\r\nrobocopy "%USERPROFILE%\\Documents\\old phone" "D:\\backup\\old phone" /e /xo /ipg:40 /r:1 /w:1 /njh /ndl /ns /nc\r\npause\r\n')
     return console(f'cmd /c "{b}"','backup.bat',x,y,w,h,font=font)
+class Scroll:
+    """Element's old messages, scrolled by us: every frame the last message is put where path(t) says (screen px above its resting place), whatever Element does to its list, and read back"""
+    def __init__(s,js,k,path,a,b):
+        s.js,s.k,s.p,s.a,s.b,s.log=js,k,path,a,b,[]
+        js("""(()=>{const p=[...document.querySelectorAll('.mx_ScrollPanel')].sort((a,b)=>b.clientHeight-a.clientHeight)[0];p.style.overflowAnchor='none';p.style.scrollBehavior='auto';p.querySelectorAll('*').forEach(e=>e.style.overflowAnchor='none');p.scrollTop=1e9;
+        const T=[...p.querySelectorAll('[data-event-id]')],e=T[T.length-1],id=e.getAttribute('data-event-id'),q=()=>p.querySelector('[data-event-id="'+id+'"]').getBoundingClientRect().top;window.__q0=q();
+        window.__go=d=>{const w=window.__q0+d;for(let i=0;i<4&&Math.abs(q()-w)>.2;i++)p.scrollTop+=q()-w;return q()-window.__q0};return e.innerText})()""")
+        print('anchor',js("window.__q0"));need=max(path(a+i/60) for i in range(round((b-a)*60)));print('need',need,'got',js(f"window.__go({need/k})")*k);time.sleep(1);print('again',js(f"window.__go({need/k})")*k);sh('prep_scroll');js("window.__go(0)");time.sleep(1);js("window.__go(0)")
+    def draw(s,t):
+        if s.a<=t<s.b:
+            d=round(s.p(t));r=s.js(f"window.__go({d/s.k})");r=s.js(f"window.__go({d/s.k})");s.log.append((round(t,3),d,round((r if isinstance(r,(int,float)) else -999)*s.k,1)))
+        elif s.log and t>=s.b:print('SCROLL worst',max(abs(a[1]-a[2]) for a in s.log),'steps',max(abs(x[2]-y[2]) for x,y in zip(s.log,s.log[1:])));s.log=[]
+def notches(L):
+    """[(t,px,dur),...] wheel notches: position at t"""
+    return lambda t:sum(px*(.5-.5*math.cos(math.pi*min(1,max(0,(t-a)/d)))) for a,px,d in L)

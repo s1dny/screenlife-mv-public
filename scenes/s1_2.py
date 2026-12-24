@@ -2,6 +2,7 @@
 """10.6 - 24.117: the old chat, someone like, the photos, the search box"""
 from s1_lib import *
 from lib import _m,_k
+dog(600)
 import s1_hs
 T0,T1=636/60,1447/60;B=lambda n:BEATS[n]
 P=r'C:\Users\sui\Pictures\you';os.makedirs(P,exist_ok=True);F=sorted(f for f in glob.glob('assets/you/*') if f.lower().endswith(('.jpg','.jpeg')))
@@ -13,29 +14,20 @@ M=Vlc(1404,474,500,300,1);sh('prep_m');alpha(M.h,0)
 G,gjs=google((330,12,1250,1018),1.75,TABS);sh('prep_g');alpha(G,0)
 CB=(52,34,1456,906);H,js=element(CB,1.85);fr(H);move(500,600);time.sleep(.3)
 for _ in range(3):wheel(3);time.sleep(.2)
-SC="[...document.querySelectorAll('.mx_ScrollPanel')].sort((a,b)=>b.clientHeight-a.clientHeight)[0]"
-IMG="[...document.images].filter(i=>i.clientWidth>90).sort((a,b)=>b.clientWidth-a.clientWidth)[0]"
-S1=js(f"{SC}.scrollTop") or 0
-for _ in range(40):
-    if js(f"(()=>{{const i={IMG};return i&&i.naturalWidth>9?1:0}})()"):break
-    js(f"{SC}.scrollTop-=220");time.sleep(.3)
-js(f"{IMG}.scrollIntoView({{block:'center'}})");time.sleep(1);S0=js(f"{SC}.scrollTop") or 0
-r=js(f"(()=>{{const b={IMG}.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]}})()");PX,PY=at_css(H,r[0],r[1],1.85);print('scroll',S0,S1,js(f'{SC}.className'),'photo',PX,PY);sh('prep_photo')
-js(f"{SC}.scrollTop={S1}");time.sleep(.5);r=js("(()=>{const b=document.querySelector('[contenteditable=true]').getBoundingClientRect();return [b.x,b.y+b.height/2]})()");IX,IY=at_css(H,r[0],r[1],1.85);IX+=90
-js("document.activeElement.blur()");sh('prep_e');alpha(H,0)
+r=js("(()=>{const b=document.querySelector('[contenteditable=true]').getBoundingClientRect();return [b.x,b.y+b.height/2]})()");IX,IY=at_css(H,r[0],r[1],1.85);IX+=90
+js("document.activeElement.blur()");MX,MY=1477,470;move(MX,MY);time.sleep(.5)              # right of the messages, so no hover toolbar
+UP=[(11.20,112,.14),(11.40,112,.13),(11.57,112,.13),(11.83,112,.15)];DOWN=[(12.42,-112,.14),(12.57,-112,.13),(12.70,-112,.13),(12.845,-112,.12)]
+SR=Scroll(js,1.85,notches(UP+DOWN),10.9,13.05);sh('prep_e');alpha(H,0)
 EB=(1010,330,870,660);E=explorer(P,*EB,view=1,icon=196);time.sleep(2);sh('prep_x');alpha(E,0)
 V=photoviewer(P+'\\'+next((os.path.basename(f) for f in F if 'IMG_0432' in f),os.path.basename(F[len(F)//3])));VB=(300,36,860,700);place(V,*VB);time.sleep(1);sh('prep_v');alpha(V,0)
-s=Show(T0,T1);s.add(Mark(),M,Visualizer(),Sheep(),Nag())
-slip(s,B(34),M.h);slip(s,B(37)+.02,K)
+s=Show(T0,T1);s.add(Mark(),SR,M,Visualizer(),Sheep(),Nag())
+slip(s,B(32)+.02,M.h);slip(s,B(37)+.02,K)
 s.at(10.617,lambda:click(115,942),.1);opn(s,B(30)-.18,H,CB)
-sc=lambda a,b,A,Z:s.tween(a,b,lambda p:js(f"{SC}.scrollTop={A+(Z-A)*ease(p)}"))
-# back through the old messages, the photo of the fridge, down again
-sc(10.96,11.45,S1,S0)
-s.cursor([(10.6,115,942),(10.72,117,944),(11.1,1010,560),(11.45,PX+30,PY+22),(11.6,PX+4,PY-6),(12.02,PX+16,PY+4),(12.2,PX+20,PY+40),(12.7,IX+30,IY-60),(12.88,IX+4,IY+5),(13.0,IX,IY)])
-s.click(11.66,PX+4,PY-6);s.at(B(33)+.06,lambda:(key(27),time.sleep(.3)),.1)
-sc(12.24,12.72,S0,S1);s.click(12.92,IX,IY)
+# a few notches back through the old messages, and down again
+s.cursor([(10.6,115,942),(10.72,117,944),(11.12,MX,MY),(12.86,MX+2,MY+5),(13.03,IX+3,IY+3),(13.07,IX,IY)])
+s.click(13.09,IX,IY)
 say=lambda t,*a:s.at(t,lambda:s1_hs.push(*a),.35)
-say(12.42,'kitchen rota','anja','who has the big scissors')
+say(11.96,'kitchen rota','anja','who has the big scissors')
 say(B(38)+.02,'mom','mom','are you still up')
 say(B(41),'kitchen rota','dave (flat 6)','not me')
 say(B(42)+.02,'Marek','Marek','did you water it')
@@ -65,7 +57,8 @@ opn(s,B(61),V,(380,20,1130,980),d=.05)
 for t in(22.40,22.52,22.65,22.75,22.84,22.92,22.99,23.05,23.11,23.16,23.21):nxt(t,.22)
 opn(s,23.26,G,(330,12,1250,1018),d=.05)
 s.at(23.33,lambda:key(0x11,0x41),.05)
-s.type('someone',23.365,23.68).type(' like',23.70,23.93).type(' you',23.96,24.085)
+s.type('someone',23.365,23.68).type(' like',23.70,23.93).type(' you',23.91,24.03)
+s.at(24.05,lambda:0,.4)
 clock('23:41')
 for t,m in((13.1,'23:44'),(B(50),'23:47'),(B(54),'23:51'),(B(61),'23:54'),(23.27,'23:55')):s.at(t,lambda m=m:clock(m))
 s.run()

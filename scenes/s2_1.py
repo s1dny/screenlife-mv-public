@@ -26,8 +26,9 @@ URL=json.load(open('assets/s2/urls.json'));K=sorted(URL);u_=lambda i:URL[K[i]];g
 gap=[(35.2,35.9)];s=Show(T0,T1);s.add(Mark(),Hold(Visualizer(),gap),Hold(Sheep(),gap),Nag(),V);s.op+=[]
 s.at(B(8),lambda:clock('23:57',24)).at(B(16),lambda:clock('00:04',25)).at(B(24),lambda:clock('00:11',25))
 def scroll(t,n):
-    """a finger on the wheel: notches a few frames apart"""
-    for i in range(n):s.at(t+i*.05,lambda:(_m(0x800,-120),time.sleep(.22)))
+    """a finger on the wheel, n notches; the page glides as with Chrome's smooth scrolling: every frame gets its share"""
+    m=8+n;q=[round(120*n*ease(i/m)) for i in range(m+1)]
+    for i in range(m):s.at(t+i/60,lambda d=q[i+1]-q[i]:d and(_m(0x800,-d),time.sleep(.16)),.02)
 # results
 s.cursor([(24.12,905,330),(24.5,840,520),(24.85,800,560),(25.3,905,610),(25.6,1010,600)])
 scroll(B(1),2);scroll(B(2),3);scroll(B(3),3)
