@@ -17,11 +17,11 @@ for i,n in enumerate(MOPS):shutil.copy(A+'new/'+n,ST);stamp(ST+'\\'+n,0,36+i//6,
 shutil.copy(A+'IMG_0432.jpg',YOU);F=lambda n:PF+'\\'+n
 P=DESK+r'\find_you.py';open(P,'w').write(CODE)
 # windows
-G,g_=web(gurl('brown hair from behind'),100,24,1330,990,9420,1.5,'g');BAR=(560,118)
+G,g_=web(gurl('back of head brown hair reddit'),100,24,1330,990,9420,1.5,'g');BAR=(560,118)
 def sorry(q):
     if '/sorry/' in(g_.js('g','location.href') or'/sorry/'):print('captcha, duckduckgo instead',flush=True);g_.go('g',ddg(q),4,DISMISS)
 def images(q):print('images',g_.js('g',TAB('Images')),flush=True);time.sleep(5);sorry(q);g_.js('g',DISMISS)
-sorry('brown hair from behind');images('brown hair from behind')
+sorry('back of head brown hair reddit');images('back of head brown hair reddit')
 EX=explorer(PF,880,250,990,730,1,150);newest(EX);EX2=explorer(PF,60,150,1240,820,1,190);newest(EX2)
 CA=ods(130,50,1560,900);alpha(CA,0)
 VS=vscode(P,250,56,1440,940);alpha(VS,0)
@@ -37,7 +37,7 @@ for i in range(61):move(*cir(i/60));time.sleep(.012)
 _m(4);move(1000,1000);time.sleep(.5);grab('out/paint.png');alpha(PA,0)
 V=Vlc(1180,130,640,720,hold=lambda t:t);alpha(V.h,0)
 for n,(H,T) in W_.items():n=='quiz' or T.js('w',DISMISS)
-g_.js('g',DISMISS);clock('00:21',25)
+g_.js('g',DISMISS);W_['ever'][1].js('w','scrollTo(0,0)');clock('00:21',25)
 s=Show(T0,T1);s.add(Mark(),Visualizer(),Sheep(),Nag(),V)
 s.at(B(41),lambda:clock('00:29',25)).at(B(53.9),lambda:clock('00:37',25))
 def now(t,h):
@@ -69,6 +69,7 @@ s.at(B(50),lambda:(time.sleep(2),tick(),time.sleep(1)),.3);s.cursor([(B(43),1180
 # 51: the winner, next to you
 s.open(B(51),PV['coat'],d=.09);s.open(B(52),PV['you'],d=.09);s.cursor([(B(51.4),1400,520),(B(52.2),1420,480),(B(53),760,520)])
 s.open(B(53.5),NO,d=.09);s.at(B(53.5)+.01,lambda:key(0x11,0x23));s.type('made of wood',B(53.8),B(55.2))
+s.at(B(54.9),lambda:W_['ever'][1].js('w','scrollTo(0,0)'))
 # 55: one more on every beat, twice as fast in the last bar
 R=[(55.5,W_['ever'][0]),(56.5,PV['scare']),(57,W_['scarecrow'][0]),(58,EX2),(59,W_['yt'][0]),(59.5,PV['mop']),(60,PA),(60.5,W_['quiz'][0]),(60.75,V.h),(61,W_['world'][0]),(61.25,PV['snow']),(61.5,PV['hat']),(62,PV['end'])]
 s.at(B(55),lambda:(refresh(EX2),time.sleep(1)))

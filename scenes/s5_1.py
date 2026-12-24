@@ -1,5 +1,5 @@
 # choco=winmerge
-# 83.00-90.97: v1 Google Translate, v2 python reversed string, v3 captioning a corgi in Paint, v4 two diary weeks in WinMerge
+# 83.00-90.97: v1 Google Translate, v2 python reversed string, v3 typed in Paint, v4 two diary weeks in WinMerge
 from s5_lib import *;from lib import _m,_k
 T1=5458/60
 desktop();clock('02:35',25)
@@ -30,16 +30,16 @@ os.environ.update(PYTHON_BASIC_REPL='1',NO_COLOR='1')
 py=console('python -q','python',330,520,1240,400,font=36,cwd=Y);front(py);time.sleep(1.5);say('"sui"[::-1]\n');time.sleep(.3);say('from typer import slow\n');time.sleep(.6);dump('python')
 for h in(tr,pa,wm,py):alpha(h,0)
 front(ex);front(nt);time.sleep(.5)
-s=Show(83,T1);s.add(Mark(),Visualizer(),flockw([(83,tr),(84.66,py),(86.44,pa),(87.88,wm)]),Nag())
+s=Show(83,T1);s.add(Mark(),Visualizer(),flockw([(83,tr),(84.66,py),(86.54,pa),(87.88,wm)]),Nag())
 for a,b in((84.7,'02:41'),(86.44,'02:48'),(87.88,'02:57')):s.at(a,lambda b=b:clock(b,25))
 fl=lambda t,d=.3:s.at(t,lambda:None,d)
 s.open(83,tr);s.type('v1');[fl(t,.4) for t in(83.7,83.95,84.2,84.5)]
 s.open(84.66,py);s.type('slow("taht ekil uoy fi kcab eht morf ti tih"[::-1])',84.7,85.44);s.at(85.5,lambda:ch('\n'),.1)
 k=0
 for i,w in enumerate(line('v2')['words']):
-    x=(' ' if i else'')+w['w'];d=(w['t1']-w['t0'])*.7/len(x)
+    x=(' ' if i else'')+w['w'];d=(w['t1']-w['t0'])*.7/len(x) if i<8 else .05/len(x)      # 'that' stands before Paint covers it
     for j,_ in enumerate(x):k+=1;s.at(w['t0']-.02+j*d,lambda k=k:N(k),.03)
-s.open(86.44,pa);s.type('v3')
+s.open(86.54,pa);s.type('v3')
 gx,gy=820,56;AX=[0,60,-45,62,-58,70,-66,60,-30,0];AT=[86.81,86.9,87.0,87.1,87.21,87.32,87.43,87.55,87.66,87.78]
 s.cursor([(83,980,700),(83.6,1010,745),(84.5,1080,690),(84.66,1180,650),(85.45,1240,850),(86.2,1010,500),(86.55,gx+20,gy-6),(86.7,gx,gy)]+[(t,gx+a,gy+abs(a)/14) for t,a in zip(AT,AX)])
 def grip(p):q=s.pos(86.81+p*.97);u.SetWindowPos(pa,None,int(180-7+q[0]-gx),int(40+q[1]-gy),0,0,0x15)

@@ -8,7 +8,10 @@ ic=desktop();clock('03:36',25);F0=97.9
 CUT=[('work',101.08,101.22),('hard',101.26,101.40),('might',101.40,101.60),('kill',101.64,101.80),('myself',101.80,102.31),('exist',102.52,102.89),('through',102.90,103.05),('audio',103.06,103.41),('but',103.63,103.76),('all',103.77,103.89),('my',103.90,104.00),('problems',104.02,104.29),('as',104.30,104.50),('real',104.52,104.69),('as',104.72,104.79),('hell',104.80,105.22)]
 VIEW=[(100.8333,100.95,102.40),(102.44,102.44,103.50),(103.55,103.56,105.30)]      # from when, what the window shows
 def goo2():goo(1)
-def cmd():front(con(770,120,1140,480));tkey("fucked up\ncan't feel myself\n");time.sleep(.6)
+def cmd():
+    """as s6_1 left it"""
+    h=H['cmd']=console('cmd /k prompt $P$G & cls','Command Prompt',770,120,1140,480,font=32);front(h)
+    for c in('find you','where you',"fucked up","can't feel myself"):tkey(c+'\n');time.sleep(1.2)
 def aud():
     d=DOC+'song\\';os.makedirs(d,exist_ok=True)
     for f,g_ in(('vocal','vocal take 3'),('beat','beat')):shutil.copy(f'assets/s6_1b/{f}.wav',d+g_+'.wav')
@@ -18,8 +21,8 @@ def aud():
     a(f'Import2: Filename="{d}beat.wav"',20);a.track('beat',150,2);a('SelectTracks: Track=0 TrackCount=1 Mode=Set');a(FOC);a.zoom(*(x-F0 for x in VIEW[0][1:]));print(a('GetInfo: Type=Tracks'),a.speed());shot('aud2')
 FOC='SetTrackStatus: Track=0 Focused=1 Selected=1'
 prep(goo2,cmd,aud);clock('03:36',25);A=K['aud']
-s=S(6050/60,6313/60);s.add(Mark(),Visualizer(),Sheep(rects=tops((0,999,70,50,1330,850),(0,999,770,120,1140,480),(100.93,999,130,90,1640,850))),Nag())
-s.there('goo','cmd');s.up(100.90,'aud',d=.12)
+s=S(6050/60,6313/60);s.add(Mark(),Visualizer(),Sheep(rects=tops((0,999,70,50,1330,850),(0,999,770,120,1140,480),(100.85,999,130,90,1640,850))),Nag())
+s.there('goo','cmd');s.up(6050/60,'aud',d=.05)
 def look(i):
     A.last=None;i==1 and A.view('Spectrogram');i==2 and A.view('Waveform');A.zoom(*(x-F0 for x in VIEW[i][1:]));A('SelectTracks: Track=0 TrackCount=1 Mode=Set');A(FOC)
 for i in(1,2):s.at(VIEW[i][0],lambda i=i:look(i),.25)

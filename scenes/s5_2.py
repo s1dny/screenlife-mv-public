@@ -53,7 +53,7 @@ def words(s,V,a,b,first=False,settle=.012):
 # --- paint
 def paint(x,y,w,h,text=None):
     k=r'Software\Microsoft\Windows\CurrentVersion\Applets\Paint\Text';reg(k,'TypeFaceName','Arial',1);reg(k,'PointSize',48);reg(k,'Bold',1)
-    im=Image.new('RGB',(960,800),'white');c=Image.open('assets/s5_2/corgi.jpg').convert('RGB');im.paste(c.resize((960,720),3),(0,100));p=PIC+'\\Untitled.png';im.save(p)
+    im=Image.new('RGB',(960,800),'white');p=PIC+'\\Untitled.png';im.save(p)
     return app(['mspaint.exe',p],'- Paint',x,y,w,h)
 # --- WinMerge
 def winmerge(x,y,w,h,done=False):

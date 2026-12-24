@@ -43,15 +43,26 @@ at(B(20),lambda:off(PT),.1)
 def tl(n):h=IM[:n];off(*IM[n:],*[x for x in Set.on if x not in IM]);tile(h,(0,0,1920,1040));adopt(h);time.sleep(1.2)
 at(B(26),lambda:(off(*CO.values(),*FO),cascade(IM,(0,0,1900,1040)),adopt(IM),time.sleep(1.5)),.3);at(B(26.5),lambda:tl(42),.3)
 # Alt+Tab, then the whole wall
-everything=lambda:([put(h,*Set.at[h]) for h in [*AP.values(),*CO.values()]],mess([*NT[:5],*FO,*IM[:26]],4,top=1))
-at(B(27),lambda:(everything(),key(17,18,9),time.sleep(.6)),.2)
+def switcher(h,*k):
+    """Ctrl+Alt+Tab or Win+Tab, again until it is really open: sometimes the keys reach a window instead"""
+    for _ in range(4):
+        front(h);time.sleep(.3);key(*k);time.sleep(1.4)
+        if u.GetForegroundWindow() not in set(ALL):return
+        print('SWITCHER again',k)
+def tv(v,p):
+    """the runner's 'Test Mode' line of the wallpaper, only where no thumbnail is; the scroll bar goes on"""
+    q=v[955:978,1600:1920].astype(float);k=(q.mean((0,2))<62)&((v[1008:1038,1600:1920].mean(2)>120).mean(0)<.55)
+    if k.any():v[980:1040,1600:1920][:,k]=(q[:,k].mean((0,1))).astype(np.uint8)
+    v[980:1040,1850:1880]=v[979,1850:1880]
+everything=lambda:([(size(h,0,0,560,330),Set.at.pop(h,None)) for h in NT[:5]],[put(h,*Set.at[h]) for h in [*AP.values(),*CO.values()]],mess([*NT[:5],*FO,*IM[:26]],4,top=1))
+at(B(27),lambda:(everything(),time.sleep(1.5),switcher(IM[0],17,18,9)),.2)
 for q in(27.5,28,28.25,28.5,28.75):at(B(q),lambda q=q:(key(0x27) if q<28.5 else key(0x28),time.sleep(.15)),.1)
-at(B(29),lambda:(key(27),time.sleep(.3),key(0x5B,9),time.sleep(1.4)),.3)
+at(B(29),lambda:(key(27),time.sleep(.6),switcher(IM[0],0x5B,9)),.3)
 for q in(29.5,30,30.25,30.5,30.75):at(B(q),lambda:(key(0x28),key(0x28),time.sleep(.35)),.1)
-s.post(B(29),B(31),corner)
+s.post(B(29),B(31),tv)
 # notepads all over it
 def nt():
-    key(27);time.sleep(.7);alloff();[put(h,(i//7)*320,(i%7)*148) for i,h in enumerate(NT)];tile(NT,(0,0,1920,1040));adopt(NT)
+    key(27);time.sleep(.7);alloff();[put(h,(i//7)*320,(i%7)*148) for i,h in enumerate(NT)];tile(NT,(0,0,1920,1040));time.sleep(1);adopt(NT);HOME.clear()
 at(B(31),nt,.3)
 kick=lambda t:feat('kick',t)
 at(B(31.5),lambda:inv(1),.05);at(152.40,lambda:(inv(0),alloff(),clock('05:31',25),put(NT[-1],770,420),front(NT[-1])),.3)

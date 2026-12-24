@@ -36,7 +36,7 @@ def place_at(i,t):
 def orbit(t):return[(H[me] if t<71.235 else (CX,CY) if t<D0 else carry(t)) if i==me else place_at(i,t) for i in range(n)]
 class Orbit:
     def draw(s,t):
-        if 70.6<t<81.34:ic.to(orbit(t))
+        if 70.6<t<81.34:ic.to(orbit(t));u.RedrawWindow(W.HWND(ic.h),None,None,0x101);time.sleep(.03);dwm.DwmFlush();dwm.DwmFlush()     # wait until Explorer has drawn the new places: otherwise every third frame repeats
 s=Show(A,B);k=lambda t:1-lin(t,70.2,71.2) if t<80 else 0
 s.add(Mark(),Calm(k),Orbit(),Sheep(mode=hush),Nag())
 s.cursor([(A,1916,1062),(70.17,1916,1062),(70.42,hx+13,hy+18),(70.49,hx+5,hy+8),(70.55,hx+5,hy+8),(70.6,hx+2,hy+15),(71.08,CX+19,CY+24),(71.19,CX+5,CY+8),(71.27,CX+5,CY+8)])

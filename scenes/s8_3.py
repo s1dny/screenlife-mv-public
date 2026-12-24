@@ -18,13 +18,13 @@ def grid(hs,cols,rows,w,h):
     for i,q in enumerate(hs[:cols*rows]):size(q,i%cols*w,i//cols*h,w,h);Set.at[q]=(i%cols*w,i//cols*h);Set.on.add(q);show(q)
     if hs is CH:time.sleep(2)                                                 # let the pages draw at their new size
 # 1. silence: the question
-bx,by=960-MW//2,420;rx,ry=bx+MW-150,by+MH-30
+bx,by=960-MW//2,420;_w,_b=W.RECT(),W.RECT();u.GetDlgItem.restype=W.HWND;u.GetWindowRect(MB[0],C.byref(_w));u.GetWindowRect(W.HWND(u.GetDlgItem(W.HWND(MB[0]),4)),C.byref(_b));BX,BY=(_b.left+_b.right)//2-_w.left-7,(_b.top+_b.bottom)//2-_w.top;rx,ry=bx+BX,by+BY;print('retry',BX,BY)      # the middle of Retry
 at(fr(9210),lambda:(put(MB[0],bx,by),front(MB[0])),.3)
 # 2. Try again, try again, try again: every click brings the next one, all over the screen
 def liss(p):return 960+690*math.sin(p*2*math.pi*1.02)*(.2+.8*p)+(rx-960)*(1-p),500+330*math.sin(p*4*math.pi)*(.3+.7*p)+(ry-500)*(1-p)
 ta,tb=B(38)+.02,155.78
 for i,h in enumerate(MB[1:]):
-    p=(i+1)/(len(MB)-1);x,y=liss(p);at(ta+(tb-ta)*p**.85,lambda h=h,x=x,y=y:put(h,min(1920-MW,max(0,x-MW+150)),max(0,min(1040-MH,y-MH+30))),.015)
+    p=(i+1)/(len(MB)-1);x,y=liss(p);at(ta+(tb-ta)*p**.85,lambda h=h,x=x,y=y:put(h,min(1920-MW,max(0,x-BX)),max(0,min(1040-MH,y-BY))),.015)
 s.click(154.50,rx,ry);at(154.53,lambda:off(MB[0]),.1)
 # 3. silence: nothing
 at(155.80,lambda:(alloff(),clock('05:46',25)),.4)
@@ -50,13 +50,19 @@ def heap(seed,boxes_=14,notes_=10):
 def z(t):
     k=(t-B(49))/(B(51)-B(49));L=[14,5.5,2.2,1];i=min(2,int(k*3.2));e=ease(min(1,max(0,(k*3.2-i-.35)/.6)));zoom(max(1,L[i]*(L[i+1]/L[i])**e),996,566)
 at(B(49),lambda:(inv(0),heap(5,8,8),front(YW),z(B(49)),clock('05:57',25)),1.2)
-at(B(51),lambda:(zoom(1),key(0x5B,9),time.sleep(1.8)),.3)
+def switcher(h,*k):
+    """Ctrl+Alt+Tab or Win+Tab, again until it is really open: sometimes the keys reach a window instead"""
+    for _ in range(4):
+        front(h);time.sleep(.3);key(*k);time.sleep(1.4)
+        if u.GetForegroundWindow() not in set(ALL):return
+        print('SWITCHER again',k)
+at(B(51),lambda:(zoom(1),time.sleep(.5),switcher(YW,0x5B,9)),.3)
 for q in(51.25,51.5,51.75):at(B(q),lambda:(_m(0x800,-240),time.sleep(.6)),.1)
 def tv(v,p):
-    """the runner's 'Test Mode' line of the wallpaper, only where no thumbnail is"""
+    """the runner's 'Test Mode' line of the wallpaper, only where no thumbnail is; the scroll bar goes on"""
     q=v[955:978,1600:1920].astype(float);k=(q.mean((0,2))<62)&((v[1008:1038,1600:1920].mean(2)>120).mean(0)<.55)
-    if k.any():
-        v[980:1040,1600:1920][:,k]=(q[:,k].mean((0,1))).astype(np.uint8)
+    if k.any():v[980:1040,1600:1920][:,k]=(q[:,k].mean((0,1))).astype(np.uint8)
+    v[980:1040,1850:1880]=v[979,1850:1880]
 s.post(B(51),B(52),tv)
 # 7. a UFO over the flock, and it drags every picture there is behind it, like a window that hangs
 def under(on):crowd.l.below=on;crowd.l.z()

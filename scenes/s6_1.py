@@ -13,7 +13,7 @@ def days():K['cd']=Cdp(9334,'timeanddate');print('days',K['cd'].js(DAYS));time.s
 prep(goo,days,cmd);clock('03:33',25)
 s=S(5876/60,6050/60);s.add(Mark(),Visualizer(),Sheep(rects=tops((0,999,70,50,1330,850),(99.46,999,770,120,1140,480))),Nag())
 s.there('goo');s.at(97.8,lambda:(front(H['goo']),K['goo'].js(FOCUS),time.sleep(.3)));s.type('v9')
-s.click(99.3,412,92);s.at(99.301,lambda:(time.sleep(.4),K['cd'].js(HOLD),K['cd'].js(DAYS),time.sleep(.15)),.2);s.at(100.24,lambda:K['cd'].js('F_+=1000'))
+s.click(99.3,412,92);s.at(99.301,lambda:(time.sleep(.4),K['cd'].js(HOLD),K['cd'].js(DAYS),time.sleep(1.2)),.2);s.at(100.24,lambda:K['cd'].js('F_+=1000'))
 s.up(99.46,'cmd',d=.1);w=WD(10);s.words(w[:2],enter=99.96);s.words(w[2:],enter=100.65)
 s.cursor([(97.93,1010,600),(98.5,1150,640),(99.0,1168,655),(99.24,440,106),(99.3,412,92),(99.75,1420,420),(100.3,1540,505),(100.83,1552,498)])
 print('show at',round(time.monotonic()-T0));s.run()
